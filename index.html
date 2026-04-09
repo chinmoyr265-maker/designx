@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DesignX</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #090909;
+    --bg-2: #111111;
+    --bg-3: #161616;
+    --text: #f0ede8;
+    --text-muted: #7a7672;
+    --text-subtle: #3d3b39;
+    --accent: #c8b89a;
+    --accent-glow: rgba(200,184,154,0.12);
+    --border: rgba(255,255,255,0.06);
+    --border-hover: rgba(255,255,255,0.12);
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: var(--font-body); }
+  body { background: var(--bg); overflow-x: hidden; }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 3rem;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(9,9,9,0.72);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border-bottom: 1px solid var(--border);
+    transition: border-color .3s;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 18px; font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links {
+    display: flex; align-items: center; gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px; letter-spacing: 0.04em;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-btn {
+    font-family: var(--font-body);
+    font-size: 13px; letter-spacing: 0.06em;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--border-hover);
+    padding: 8px 20px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+  }
+  .nav-btn:hover { border-color: var(--accent); background: var(--accent-glow); }
+
+  /* ─── HERO ─── */
+  .hero {
+    height: 100vh; min-height: 700px;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    padding: 0 3rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute; pointer-events: none;
+    width: 640px; height: 640px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,184,154,0.07) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-20%, -55%);
+  }
+  .hero-tag {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-tag::before {
+    content: ''; display: block;
+    width: 28px; height: 1px; background: var(--accent); opacity: 0.6;
+  }
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    max-width: 720px;
+    color: var(--text);
+    margin-bottom: 2rem;
+  }
+  .hero-headline em { font-style: normal; color: var(--accent); }
+  .hero-sub {
+    font-size: 17px; line-height: 1.7; font-weight: 300;
+    color: var(--text-muted);
+    max-width: 420px;
+    margin-bottom: 3rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; align-items: center;
+  }
+  .btn-primary {
+    font-family: var(--font-body);
+    font-size: 14px; letter-spacing: 0.04em;
+    color: var(--bg);
+    background: var(--accent);
+    border: none; padding: 14px 32px; border-radius: 40px;
+    cursor: pointer; transition: opacity .2s, transform .15s;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-ghost {
+    font-family: var(--font-body);
+    font-size: 14px; letter-spacing: 0.04em;
+    color: var(--text-muted);
+    background: transparent; border: none;
+    cursor: pointer; text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+    transition: color .2s;
+  }
+  .btn-ghost:hover { color: var(--text); }
+  .btn-ghost svg { opacity: 0.5; }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 3rem;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-subtle);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-scroll::before {
+    content: '';
+    width: 1px; height: 40px; background: var(--text-subtle);
+    display: block;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    border: none; border-top: 1px solid var(--border);
+    margin: 0 3rem;
+  }
+
+  /* ─── PRODUCT SECTION ─── */
+  .product {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem;
+    gap: 5rem;
+    position: relative; overflow: hidden;
+  }
+  .product-left { display: flex; flex-direction: column; gap: 1.75rem; }
+  .product-num {
+    font-family: var(--font-display);
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-subtle);
+  }
+  .product-label {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); opacity: 0.8;
+  }
+  .product-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .product-tagline {
+    font-family: var(--font-display);
+    font-size: clamp(14px, 1.4vw, 17px);
+    font-weight: 400; font-style: italic;
+    color: var(--accent);
+    letter-spacing: 0.01em;
+  }
+  .product-desc {
+    font-size: 15px; line-height: 1.8; font-weight: 300;
+    color: var(--text-muted);
+    max-width: 380px;
+  }
+  .product-specs {
+    display: flex; flex-direction: column; gap: .75rem;
+    border-left: 1px solid var(--border);
+    padding-left: 1.5rem;
+    margin-top: .5rem;
+  }
+  .spec {
+    display: flex; justify-content: space-between;
+    font-size: 12px; letter-spacing: 0.04em;
+    color: var(--text-muted);
+    max-width: 320px;
+  }
+  .spec-val { color: var(--text); font-weight: 500; }
+  .product-btn {
+    align-self: flex-start; margin-top: .5rem;
+    font-family: var(--font-body);
+    font-size: 13px; letter-spacing: 0.06em;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--border-hover);
+    padding: 12px 28px; border-radius: 40px;
+    cursor: pointer;
+    transition: border-color .2s, background .2s, transform .15s;
+    text-decoration: none; display: inline-block;
+  }
+  .product-btn:hover { border-color: var(--accent); background: var(--accent-glow); transform: translateY(-1px); }
+
+  /* ─── PRODUCT RIGHT (3D PLACEHOLDER) ─── */
+  .product-right {
+    position: relative;
+    height: 560px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .model-container {
+    width: 100%; height: 100%;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--bg-3);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.5rem;
+    position: relative; overflow: hidden;
+  }
+  .model-glow {
+    position: absolute; pointer-events: none;
+    width: 340px; height: 340px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,184,154,0.09) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+  }
+  .model-icon {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    border: 1px solid var(--border-hover);
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(200,184,154,0.04);
+    position: relative; z-index: 1;
+  }
+  .model-icon svg { opacity: 0.55; }
+  .model-label {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-subtle);
+    position: relative; z-index: 1;
+  }
+  .model-badge {
+    position: absolute; bottom: 1.5rem; right: 1.5rem;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-subtle);
+    border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 20px;
+    background: var(--bg-2);
+  }
+
+  /* ─── CTA ─── */
+  .cta {
+    min-height: 60vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .cta-glow {
+    position: absolute; pointer-events: none;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,184,154,0.06) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+  }
+  .cta-eyebrow {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); opacity: 0.7;
+    margin-bottom: 2rem;
+  }
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 800; line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    max-width: 680px;
+    margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .cta-sub {
+    font-size: 16px; font-weight: 300; line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 380px;
+    margin-bottom: 3rem;
+    position: relative; z-index: 1;
+  }
+  .cta-actions {
+    display: flex; gap: 1rem; align-items: center;
+    position: relative; z-index: 1;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 14px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--text-subtle);
+  }
+  .footer-logo span { color: var(--text-subtle); }
+  .footer-copy { font-size: 12px; color: var(--text-subtle); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="#">Design<span>X</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#">Studio</a></li>
+    <li><a href="#">Journal</a></li>
+  </ul>
+  <button class="nav-btn">Sign in</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <p class="hero-tag">New Collection — 2026</p>
+  <h1 class="hero-headline">Where light<br>meets <em>form.</em></h1>
+  <p class="hero-sub">Objects designed to inhabit your space quietly. Minimal, deliberate, and built to last.</p>
+  <div class="hero-cta">
+    <button class="btn-primary">Explore Collection</button>
+    <a href="#products" class="btn-ghost">
+      See products
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 7h8M7 3l4 4-4 4" stroke="#f0ede8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+  <p class="hero-scroll">Scroll</p>
+</section>
+
+<hr class="divider" />
+
+<!-- PRODUCT 01 — Bulb -->
+<section class="product" id="products">
+  <div class="product-left">
+    <div style="display:flex;gap:1rem;align-items:center;">
+      <span class="product-num">01</span>
+      <span class="product-label">Lighting Object</span>
+    </div>
+    <h2 class="product-title">DesignX<br>Bulb</h2>
+    <p class="product-tagline">"Light, reimagined."</p>
+    <p class="product-desc">A sculptural light source stripped to its essentials. Crafted from mouth-blown borosilicate glass with a hand-wound tungsten filament that glows at 2200K—warm as candlelight, precise as intention.</p>
+    <div class="product-specs">
+      <div class="spec"><span>Color temperature</span><span class="spec-val">2200 K</span></div>
+      <div class="spec"><span>Glass</span><span class="spec-val">Borosilicate, mouth-blown</span></div>
+      <div class="spec"><span>Base</span><span class="spec-val">E27 / E26</span></div>
+      <div class="spec"><span>Lifespan</span><span class="spec-val">15,000 h</span></div>
+    </div>
+    <a href="#" class="product-btn">View product →</a>
+  </div>
+
+  <div class="product-right">
+    <div class="model-container">
+      <div class="model-glow"></div>
+      <div class="model-icon">
+        <!-- Bulb icon -->
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 4C9.58 4 6 7.58 6 12c0 3.1 1.68 5.8 4.17 7.3V21a1 1 0 001 1h5.66a1 1 0 001-1v-1.7C20.32 17.8 22 15.1 22 12c0-4.42-3.58-8-8-8z" stroke="#c8b89a" stroke-width="1.2" fill="none"/>
+          <path d="M10.5 23.5h7" stroke="#c8b89a" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M11.5 25.5h5" stroke="#c8b89a" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M14 7v3M10.27 9.27l2.12 2.12M17.73 9.27l-2.12 2.12" stroke="#c8b89a" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+      </div>
+      <p class="model-label">3D model — Spline ready</p>
+      <span class="model-badge">Spline embed</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PRODUCT 02 — A-Series Lamp -->
+<section class="product">
+  <div class="product-left">
+    <div style="display:flex;gap:1rem;align-items:center;">
+      <span class="product-num">02</span>
+      <span class="product-label">Table Object</span>
+    </div>
+    <h2 class="product-title">A-Series<br>Lamp</h2>
+    <p class="product-tagline">"Glow with intention."</p>
+    <p class="product-desc">A studied exercise in restraint. The A-Series pairs a brushed solid-brass body with a single-seam linen shade, casting diffuse, gradient light that changes the mood of a room without demanding attention.</p>
+    <div class="product-specs">
+      <div class="spec"><span>Body material</span><span class="spec-val">Solid brass, brushed</span></div>
+      <div class="spec"><span>Shade</span><span class="spec-val">Belgian linen</span></div>
+      <div class="spec"><span>Dimmer</span><span class="spec-val">Touch-sensitive</span></div>
+      <div class="spec"><span>Height</span><span class="spec-val">480 mm</span></div>
+    </div>
+    <a href="#" class="product-btn">View product →</a>
+  </div>
+
+  <div class="product-right">
+    <div class="model-container">
+      <div class="model-glow"></div>
+      <div class="model-icon">
+        <!-- Lamp icon -->
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 12l3-7h6l3 7H8z" stroke="#c8b89a" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+          <path d="M9.5 12c0 2.49 2.01 4.5 4.5 4.5s4.5-2.01 4.5-4.5" stroke="#c8b89a" stroke-width="1.2" fill="none"/>
+          <line x1="14" y1="16.5" x2="14" y2="24" stroke="#c8b89a" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M10.5 24h7" stroke="#c8b89a" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="model-label">3D model — Spline ready</p>
+      <span class="model-badge">Spline embed</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-glow"></div>
+  <p class="cta-eyebrow">Ready to begin</p>
+  <h2 class="cta-title">Objects that<br>outlast trends.</h2>
+  <p class="cta-sub">Every piece is made in limited numbers. Once they're gone, they're gone.</p>
+  <div class="cta-actions">
+    <button class="btn-primary">Shop Collection</button>
+    <a href="#" class="btn-ghost">
+      Read our story
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="#f0ede8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">Design<span>X</span></span>
+  <span class="footer-copy">© 2026 DesignX Studio. All rights reserved.</span>
+</footer>
+
+</body>
+</html>
